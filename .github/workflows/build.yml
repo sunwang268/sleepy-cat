@@ -1,0 +1,50 @@
+# Builds "Sleepy Cat.exe" (Windows) and "Sleepy Cat.dmg" (Mac) on GitHub's free cloud computers.
+name: Build Sleepy Cat
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx electron-builder --win portable --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sleepy Cat for Windows
+          path: app/dist/Sleepy Cat.exe
+
+  mac:
+    runs-on: macos-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: false
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx electron-builder --mac dir --universal --publish never
+      - name: Sign for any Mac and make the .dmg
+        run: |
+          APP="$(ls -d dist/mac*/"Sleepy Cat.app" | head -1)"
+          codesign --force --deep --sign - "$APP"
+          mkdir dmg
+          cp -R "$APP" dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "Sleepy Cat" -srcfolder dmg -ov -format UDZO "Sleepy Cat.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sleepy Cat for Mac
+          path: app/Sleepy Cat.dmg
