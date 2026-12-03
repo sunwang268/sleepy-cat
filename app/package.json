@@ -1,0 +1,58 @@
+{
+  "name": "sleepy-cat-desktop",
+  "productName": "Sleepy Cat",
+  "version": "1.0.0",
+  "description": "A sleepy, mildly unimpressed pixel-art cat that lives on your taskbar or Dock.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.example.sleepycat",
+    "productName": "Sleepy Cat",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "shared/**",
+      "assets/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.entertainment",
+      "icon": "build/icon.png",
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "Sleepy Cat.exe"
+    },
+    "dmg": {
+      "artifactName": "Sleepy Cat.dmg",
+      "title": "Sleepy Cat"
+    }
+  }
+}
