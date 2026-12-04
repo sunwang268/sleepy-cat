@@ -1,4 +1,5 @@
 # Builds "Sleepy Cat.exe" (Windows) and "Sleepy Cat.dmg" (Mac) on GitHub's free cloud computers.
+# v2: Tauri instead of Electron, so the app is a few MB instead of hundreds.
 name: Build Sleepy Cat
 on:
   push:
@@ -12,38 +13,46 @@ jobs:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - run: npx electron-builder --win portable --publish never
+      - run: npx --yes @tauri-apps/cli@2 build --no-bundle
+      - run: Copy-Item "src-tauri/target/release/sleepy-cat.exe" "Sleepy Cat.exe"
       - uses: actions/upload-artifact@v4
         with:
           name: Sleepy Cat for Windows
-          path: app/dist/Sleepy Cat.exe
+          path: app/Sleepy Cat.exe
 
   mac:
     runs-on: macos-latest
-    env:
-      CSC_IDENTITY_AUTO_DISCOVERY: false
     defaults:
       run:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - run: npx electron-builder --mac dir --universal --publish never
+      - run: npx --yes @tauri-apps/cli@2 build --target universal-apple-darwin --bundles app
       - name: Sign for any Mac and make the .dmg
         run: |
-          APP="$(ls -d dist/mac*/"Sleepy Cat.app" | head -1)"
+          APP="src-tauri/target/universal-apple-darwin/release/bundle/macos/Sleepy Cat.app"
           codesign --force --deep --sign - "$APP"
           mkdir dmg
           cp -R "$APP" dmg/
           ln -s /Applications dmg/Applications
           hdiutil create -volname "Sleepy Cat" -srcfolder dmg -ov -format UDZO "Sleepy Cat.dmg"
+          ls -lh "Sleepy Cat.dmg"
       - uses: actions/upload-artifact@v4
         with:
           name: Sleepy Cat for Mac
