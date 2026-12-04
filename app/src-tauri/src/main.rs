@@ -3,10 +3,13 @@
 // One transparent, frameless, always-on-top window covers the work area of the
 // main display (everything except the taskbar / Dock), so its bottom edge is the
 // floor the cat walks on. The window lets clicks fall through to whatever is
-// underneath, except while the cursor is over the cat. A background thread polls
-// the cursor, decides click-through, and forwards the cursor to the cat brain.
+// underneath, except over the cat and its toys. A background thread polls the
+// cursor (click-through + cursor events) and the other apps' windows (perches).
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod nofocus;
+mod windows_list;
 
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -25,6 +28,8 @@ struct Settings {
     hidden: bool,
     size: String,
     open_at_login: bool,
+    laser: bool,
+    no_focus: bool,
 }
 
 impl Default for Settings {
@@ -35,6 +40,8 @@ impl Default for Settings {
             hidden: false,
             size: "medium".into(),
             open_at_login: true,
+            laser: false,
+            no_focus: true,
         }
     }
 }
@@ -50,13 +57,15 @@ struct Rect {
 #[derive(Default)]
 struct Shared {
     settings: Settings,
-    cat_rect: Option<Rect>,
+    hit_rects: Vec<Rect>, // cat + toys, window CSS px
     dragging: bool,
     ignoring: bool,
     origin: (f64, f64), // window top-left, physical px
     scale: f64,         // window scale factor
+    work: (f64, f64),   // window size, CSS px
     env: Value,
     work_key: String,
+    own_hwnd: isize, // Windows: our HWND (0 elsewhere)
 }
 
 struct AppState(Arc<Mutex<Shared>>);
@@ -66,8 +75,13 @@ struct MenuItems {
     pause: CheckMenuItem<Wry>,
     hide: CheckMenuItem<Wry>,
     login: CheckMenuItem<Wry>,
+    no_focus: CheckMenuItem<Wry>,
+    lasers: Vec<CheckMenuItem<Wry>>, // tray + right-click menu
     sizes: Vec<(String, CheckMenuItem<Wry>)>,
 }
+
+struct ToyMenu(Menu<Wry>);
+struct TrayHolder(#[allow(dead_code)] tauri::tray::TrayIcon<Wry>);
 
 // ---------- settings ----------
 
@@ -100,7 +114,7 @@ fn save_settings(app: &AppHandle, s: &Settings) {
 }
 
 fn settings_payload(s: &Settings) -> Value {
-    json!({ "chase": s.chase, "paused": s.paused, "hidden": s.hidden })
+    json!({ "chase": s.chase, "paused": s.paused, "hidden": s.hidden, "laser": s.laser })
 }
 
 fn size_scale(size: &str) -> f64 {
@@ -211,10 +225,42 @@ fn apply_layout(app: &AppHandle, state: &Arc<Mutex<Shared>>) {
         let mut s = state.lock().unwrap();
         s.origin = origin;
         s.scale = scale;
+        s.work = (l.size.width as f64 / scale, l.size.height as f64 / scale);
         s.env = l.env.clone();
         s.work_key = l.key;
     }
     let _ = app.emit("env", l.env);
+}
+
+// ---------- other apps' windows ----------
+
+/// Converts the raw window list to overlay CSS px and drops windows the cat
+/// can't use (maximized / full-screen ones).
+fn surfaces(own_hwnd: isize, origin: (f64, f64), scale: f64, work: (f64, f64)) -> Vec<Value> {
+    let mut out = Vec::new();
+    for r in windows_list::list(own_hwnd) {
+        let (x, y, w, h) = if cfg!(target_os = "macos") {
+            // Points already equal CSS px; only the overlay origin needs converting.
+            (r.x - origin.0 / scale, r.y - origin.1 / scale, r.w, r.h)
+        } else {
+            (
+                (r.x - origin.0) / scale,
+                (r.y - origin.1) / scale,
+                r.w / scale,
+                r.h / scale,
+            )
+        };
+        if y < 8.0 {
+            continue; // top edge glued to the top of the screen: maximized
+        }
+        if w > work.0 * 0.95 && h > work.1 * 0.9 {
+            continue;
+        }
+        out.push(
+            json!({ "id": r.id, "x": x.round(), "y": y.round(), "w": w.round(), "h": h.round() }),
+        );
+    }
+    out
 }
 
 // ---------- cursor polling + click-through ----------
@@ -222,7 +268,9 @@ fn apply_layout(app: &AppHandle, state: &Arc<Mutex<Shared>>) {
 fn spawn_poller(app: AppHandle, state: Arc<Mutex<Shared>>) {
     std::thread::spawn(move || {
         let mut last_check = Instant::now();
+        let mut last_windows = Instant::now();
         let mut last_sent = (f64::NAN, f64::NAN);
+        let mut last_surfaces: Vec<Value> = Vec::new();
         loop {
             std::thread::sleep(Duration::from_millis(33));
             let Some(win) = app.get_webview_window("main") else {
@@ -243,37 +291,66 @@ fn spawn_poller(app: AppHandle, state: Arc<Mutex<Shared>>) {
                 }
             }
 
-            let Ok(pos) = win.cursor_position() else {
-                continue;
-            };
             // Copy what we need, then release the lock before touching the window.
-            let (origin, scale, rect, dragging, paused, hidden, ignoring) = {
+            let (
+                origin,
+                scale,
+                work,
+                rects,
+                dragging,
+                paused,
+                hidden,
+                ignoring,
+                own_hwnd,
+                no_focus,
+            ) = {
                 let s = state.lock().unwrap();
                 (
                     s.origin,
                     s.scale,
-                    s.cat_rect,
+                    s.work,
+                    s.hit_rects.clone(),
                     s.dragging,
                     s.settings.paused,
                     s.settings.hidden,
                     s.ignoring,
+                    s.own_hwnd,
+                    s.settings.no_focus,
                 )
             };
             let scale = if scale > 0.0 { scale } else { 1.0 };
+
+            // Other apps' windows, ~6 times a second, sent only when something changed.
+            if last_windows.elapsed() > Duration::from_millis(150) {
+                last_windows = Instant::now();
+                let list = surfaces(own_hwnd, origin, scale, work);
+                if list != last_surfaces {
+                    let _ = app.emit("surfaces", &list);
+                    last_surfaces = list;
+                }
+            }
+
+            let Ok(pos) = win.cursor_position() else {
+                continue;
+            };
             let x = (pos.x - origin.0) / scale;
             let y = (pos.y - origin.1) / scale;
-            let over = rect
-                .map(|r| {
-                    x >= r.x - 4.0
-                        && x <= r.x + r.width + 4.0
-                        && y >= r.y - 4.0
-                        && y <= r.y + r.height + 4.0
-                })
-                .unwrap_or(false);
+            let over = rects.iter().any(|r| {
+                x >= r.x - 4.0
+                    && x <= r.x + r.width + 4.0
+                    && y >= r.y - 4.0
+                    && y <= r.y + r.height + 4.0
+            });
             let want_ignore = !(dragging || (over && !paused && !hidden));
             if want_ignore != ignoring && win.set_ignore_cursor_events(want_ignore).is_ok() {
                 state.lock().unwrap().ignoring = want_ignore;
+                // Tauri rewrites the extended style when toggling click-through: re-apply no-activate.
+                #[cfg(target_os = "windows")]
+                if no_focus {
+                    nofocus::apply_windows(own_hwnd);
+                }
             }
+            let _ = no_focus;
             if (x, y) != last_sent {
                 last_sent = (x, y);
                 let _ = app.emit("cursor", (x, y));
@@ -291,8 +368,14 @@ fn get_init(state: tauri::State<'_, AppState>) -> Value {
 }
 
 #[tauri::command]
+fn set_hit_rects(state: tauri::State<'_, AppState>, rects: Vec<Rect>) {
+    state.0.lock().unwrap().hit_rects = rects;
+}
+
+/// v2 name, kept so an older page still works.
+#[tauri::command]
 fn set_cat_rect(state: tauri::State<'_, AppState>, rect: Option<Rect>) {
-    state.0.lock().unwrap().cat_rect = rect;
+    state.0.lock().unwrap().hit_rects = rect.into_iter().collect();
 }
 
 #[tauri::command]
@@ -300,7 +383,13 @@ fn set_dragging(state: tauri::State<'_, AppState>, held: bool) {
     state.0.lock().unwrap().dragging = held;
 }
 
-// ---------- tray / menu bar ----------
+/// Right-click on the cat: pop up the toy menu at the cursor.
+#[tauri::command]
+fn toy_menu(window: WebviewWindow, menu: tauri::State<'_, ToyMenu>) {
+    let _ = window.popup_menu(&menu.0);
+}
+
+// ---------- menus ----------
 
 fn update_settings(app: &AppHandle, f: impl FnOnce(&mut Settings)) -> Settings {
     let state = app.state::<AppState>().0.clone();
@@ -314,7 +403,19 @@ fn update_settings(app: &AppHandle, f: impl FnOnce(&mut Settings)) -> Settings {
     snapshot
 }
 
-fn handle_menu(app: &AppHandle, id: &str, items: &MenuItems) {
+fn wake_up_cat(app: &AppHandle, items: &MenuItems, current: &Settings) {
+    if current.paused || current.hidden {
+        let s = update_settings(app, |s| {
+            s.paused = false;
+            s.hidden = false;
+        });
+        let _ = items.pause.set_checked(s.paused);
+        let _ = items.hide.set_checked(s.hidden);
+    }
+}
+
+fn handle_menu(app: &AppHandle, id: &str) {
+    let items = app.state::<MenuItems>();
     let current = app.state::<AppState>().0.lock().unwrap().settings.clone();
     match id {
         "chase" => {
@@ -328,6 +429,17 @@ fn handle_menu(app: &AppHandle, id: &str, items: &MenuItems) {
         "hide" => {
             let s = update_settings(app, |s| s.hidden = !current.hidden);
             let _ = items.hide.set_checked(s.hidden);
+        }
+        "laser" => {
+            wake_up_cat(app, &items, &current);
+            let s = update_settings(app, |s| s.laser = !current.laser);
+            for item in &items.lasers {
+                let _ = item.set_checked(s.laser);
+            }
+        }
+        "nofocus" => {
+            let s = update_settings(app, |s| s.no_focus = !current.no_focus);
+            let _ = items.no_focus.set_checked(s.no_focus);
         }
         "login" => {
             let on = !current.open_at_login;
@@ -346,86 +458,77 @@ fn handle_menu(app: &AppHandle, id: &str, items: &MenuItems) {
                 let state = app.state::<AppState>().0.clone();
                 apply_layout(app, &state);
             } else if let Some(cmd) = id.strip_prefix("cmd:") {
-                if current.paused || current.hidden {
-                    let s = update_settings(app, |s| {
-                        s.paused = false;
-                        s.hidden = false;
-                    });
-                    let _ = items.pause.set_checked(s.paused);
-                    let _ = items.hide.set_checked(s.hidden);
-                }
+                wake_up_cat(app, &items, &current);
                 let _ = app.emit("command", cmd.to_string());
+            } else if id.starts_with("toy:") {
+                wake_up_cat(app, &items, &current);
+                let _ = app.emit("command", id.to_string());
             }
         }
     }
 }
 
-fn build_tray(app: &AppHandle, s: &Settings) -> tauri::Result<()> {
-    let chase = CheckMenuItem::with_id(app, "chase", "Chase cursor", true, s.chase, None::<&str>)?;
-    let pause = CheckMenuItem::with_id(app, "pause", "Pause", true, s.paused, None::<&str>)?;
-    let hide = CheckMenuItem::with_id(app, "hide", "Hide cat", true, s.hidden, None::<&str>)?;
-    let small = CheckMenuItem::with_id(
-        app,
-        "size:small",
-        "Small",
-        true,
-        s.size == "small",
-        None::<&str>,
-    )?;
-    let medium = CheckMenuItem::with_id(
-        app,
-        "size:medium",
-        "Medium",
-        true,
-        s.size == "medium",
-        None::<&str>,
-    )?;
-    let large = CheckMenuItem::with_id(
-        app,
-        "size:large",
-        "Large",
-        true,
-        s.size == "large",
-        None::<&str>,
-    )?;
+fn build_menus(app: &AppHandle, s: &Settings) -> tauri::Result<()> {
+    let check = |id: &str, text: &str, on: bool| {
+        CheckMenuItem::with_id(app, id, text, true, on, None::<&str>)
+    };
+    let item = |id: &str, text: &str| MenuItem::with_id(app, id, text, true, None::<&str>);
+
+    // Tray / menu bar menu.
+    let chase = check("chase", "Chase cursor", s.chase)?;
+    let pause = check("pause", "Pause", s.paused)?;
+    let hide = check("hide", "Hide cat", s.hidden)?;
+    let small = check("size:small", "Small", s.size == "small")?;
+    let medium = check("size:medium", "Medium", s.size == "medium")?;
+    let large = check("size:large", "Large", s.size == "large")?;
     let size_menu = Submenu::with_items(app, "Size", true, &[&small, &medium, &large])?;
-    let nap = MenuItem::with_id(app, "cmd:nap", "Nap now", true, None::<&str>)?;
-    let zoomies = MenuItem::with_id(app, "cmd:zoomies", "Zoomies!", true, None::<&str>)?;
-    let groom = MenuItem::with_id(app, "cmd:groom", "Groom", true, None::<&str>)?;
-    let scratch = MenuItem::with_id(app, "cmd:scratch", "Scratch the edge", true, None::<&str>)?;
-    let hunt = MenuItem::with_id(app, "cmd:hunt", "Hunt", true, None::<&str>)?;
-    let login = CheckMenuItem::with_id(
-        app,
-        "login",
-        "Open at login",
-        true,
-        s.open_at_login,
-        None::<&str>,
-    )?;
+    let yarn = item("toy:yarn", "Drop yarn")?;
+    let fish = item("toy:fish", "Drop fish")?;
+    let laser = check("laser", "Laser pointer", s.laser)?;
+    let clear = item("toy:clear", "Put toys away")?;
+    let toys_menu = Submenu::with_items(app, "Toys", true, &[&yarn, &fish, &laser, &clear])?;
+    let nap = item("cmd:nap", "Nap now")?;
+    let zoomies = item("cmd:zoomies", "Zoomies!")?;
+    let groom = item("cmd:groom", "Groom")?;
+    let scratch = item("cmd:scratch", "Scratch the edge")?;
+    let hunt = item("cmd:hunt", "Hunt")?;
+    let climb = item("cmd:climb", "Climb a window")?;
+    let no_focus = check("nofocus", "Don't steal focus (after restart)", s.no_focus)?;
+    let login = check("login", "Open at login", s.open_at_login)?;
     let title = MenuItem::with_id(app, "title", "Sleepy Cat", false, None::<&str>)?;
-    let quit = MenuItem::with_id(app, "quit", "Quit Sleepy Cat", true, None::<&str>)?;
+    let quit = item("quit", "Quit Sleepy Cat")?;
     let sep1 = PredefinedMenuItem::separator(app)?;
     let sep2 = PredefinedMenuItem::separator(app)?;
     let sep3 = PredefinedMenuItem::separator(app)?;
-    let menu = Menu::with_items(
+    let tray_menu = Menu::with_items(
         app,
         &[
-            &title, &sep1, &chase, &pause, &hide, &size_menu, &sep2, &nap, &zoomies, &groom,
-            &scratch, &hunt, &sep3, &login, &quit,
+            &title, &sep1, &chase, &pause, &hide, &size_menu, &sep2, &toys_menu, &nap, &zoomies,
+            &groom, &scratch, &hunt, &climb, &sep3, &no_focus, &login, &quit,
         ],
     )?;
 
-    let items = MenuItems {
+    // Right-click-on-the-cat menu.
+    let p_yarn = item("toy:yarn", "Drop yarn")?;
+    let p_fish = item("toy:fish", "Drop fish")?;
+    let p_laser = check("laser", "Laser pointer", s.laser)?;
+    let p_clear = item("toy:clear", "Put toys away")?;
+    let toy_menu = Menu::with_items(app, &[&p_yarn, &p_fish, &p_laser, &p_clear])?;
+
+    app.manage(MenuItems {
         chase: chase.clone(),
         pause: pause.clone(),
         hide: hide.clone(),
         login: login.clone(),
+        no_focus: no_focus.clone(),
+        lasers: vec![laser.clone(), p_laser.clone()],
         sizes: vec![
             ("small".into(), small.clone()),
             ("medium".into(), medium.clone()),
             ("large".into(), large.clone()),
         ],
-    };
+    });
+    app.manage(ToyMenu(toy_menu));
 
     #[cfg(target_os = "macos")]
     let icon = tauri::image::Image::from_bytes(include_bytes!("../icons/tray-template.png"))?;
@@ -436,14 +539,14 @@ fn build_tray(app: &AppHandle, s: &Settings) -> tauri::Result<()> {
         .icon(icon)
         .icon_as_template(cfg!(target_os = "macos"))
         .tooltip("Sleepy Cat")
-        .menu(&menu)
-        .on_menu_event(move |app, event| handle_menu(app, event.id().as_ref(), &items))
+        .menu(&tray_menu)
         .build(app)?;
     app.manage(TrayHolder(tray));
+
+    // One handler for both menus.
+    app.on_menu_event(|app, event| handle_menu(app, event.id().as_ref()));
     Ok(())
 }
-
-struct TrayHolder(#[allow(dead_code)] tauri::tray::TrayIcon<Wry>);
 
 // ---------- app ----------
 
@@ -459,8 +562,10 @@ fn main() {
         .manage(AppState(Arc::new(Mutex::new(Shared::default()))))
         .invoke_handler(tauri::generate_handler![
             get_init,
+            set_hit_rects,
             set_cat_rect,
-            set_dragging
+            set_dragging,
+            toy_menu
         ])
         .setup(|app| {
             #[cfg(target_os = "macos")]
@@ -478,6 +583,21 @@ fn main() {
             if let Some(win) = handle.get_webview_window("main") {
                 let _ = win.set_ignore_cursor_events(true);
                 let _ = win.set_always_on_top(true);
+
+                #[cfg(target_os = "windows")]
+                if let Ok(hwnd) = win.hwnd() {
+                    let raw = hwnd.0 as isize;
+                    state.lock().unwrap().own_hwnd = raw;
+                    if settings.no_focus {
+                        nofocus::apply_windows(raw);
+                    }
+                }
+                #[cfg(target_os = "macos")]
+                if settings.no_focus {
+                    if let Ok(ns) = win.ns_window() {
+                        nofocus::apply_macos(ns);
+                    }
+                }
             }
             apply_layout(&handle, &state);
 
@@ -489,7 +609,7 @@ fn main() {
                 save_settings(&handle, &settings);
             }
 
-            build_tray(&handle, &settings)?;
+            build_menus(&handle, &settings)?;
             spawn_poller(handle.clone(), state);
             Ok(())
         })

@@ -1,6 +1,6 @@
 [package]
 name = "sleepy-cat"
-version = "2.0.0"
+version = "3.0.0"
 description = "A sleepy, mildly unimpressed pixel-art cat for your desktop"
 edition = "2021"
 

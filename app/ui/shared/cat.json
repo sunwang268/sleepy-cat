@@ -1,10 +1,10 @@
 {
- "version": 2,
+ "version": 3,
  "sheet": {
   "file": "Cat_Desktop_Pet_Sprite_Sheet.png",
   "cell": 192,
   "columns": 6,
-  "rows": 16,
+  "rows": 22,
   "anchor": {
    "x": 96,
    "y": 174
@@ -25,7 +25,13 @@
    "ignore",
    "startle",
    "stalkPounce",
-   "yawn"
+   "yawn",
+   "highJump",
+   "ledgeNap",
+   "ledgeSlip",
+   "sniffReject",
+   "bunnyKick",
+   "seekAttention"
   ],
   "frameBoxes": [
    [
@@ -635,6 +641,290 @@
      166,
      174
     ]
+   ],
+   [
+    [
+     46,
+     48,
+     146,
+     174
+    ],
+    [
+     28,
+     76,
+     158,
+     174
+    ],
+    [
+     14,
+     30,
+     176,
+     174
+    ],
+    [
+     12,
+     4,
+     178,
+     148
+    ],
+    [
+     24,
+     76,
+     162,
+     174
+    ],
+    [
+     20,
+     62,
+     170,
+     174
+    ]
+   ],
+   [
+    [
+     28,
+     86,
+     164,
+     174
+    ],
+    [
+     28,
+     86,
+     164,
+     188
+    ],
+    [
+     14,
+     102,
+     178,
+     190
+    ],
+    [
+     14,
+     106,
+     178,
+     190
+    ],
+    [
+     28,
+     76,
+     162,
+     174
+    ],
+    [
+     26,
+     82,
+     162,
+     174
+    ]
+   ],
+   [
+    [
+     22,
+     70,
+     168,
+     174
+    ],
+    [
+     16,
+     4,
+     176,
+     144
+    ],
+    [
+     46,
+     24,
+     176,
+     188
+    ],
+    [
+     16,
+     32,
+     176,
+     150
+    ],
+    [
+     28,
+     74,
+     164,
+     174
+    ],
+    [
+     42,
+     44,
+     148,
+     174
+    ]
+   ],
+   [
+    [
+     20,
+     62,
+     172,
+     174
+    ],
+    [
+     18,
+     64,
+     170,
+     174
+    ],
+    [
+     18,
+     64,
+     170,
+     174
+    ],
+    [
+     26,
+     64,
+     164,
+     174
+    ],
+    [
+     30,
+     48,
+     162,
+     174
+    ],
+    [
+     18,
+     48,
+     174,
+     174
+    ]
+   ],
+   [
+    [
+     12,
+     64,
+     180,
+     174
+    ],
+    [
+     16,
+     64,
+     174,
+     174
+    ],
+    [
+     18,
+     60,
+     174,
+     174
+    ],
+    [
+     18,
+     62,
+     172,
+     174
+    ],
+    [
+     16,
+     64,
+     174,
+     174
+    ],
+    [
+     14,
+     64,
+     178,
+     174
+    ]
+   ],
+   [
+    [
+     28,
+     6,
+     166,
+     174
+    ],
+    [
+     28,
+     6,
+     166,
+     174
+    ],
+    [
+     28,
+     4,
+     164,
+     174
+    ],
+    [
+     28,
+     2,
+     168,
+     174
+    ],
+    [
+     28,
+     2,
+     166,
+     174
+    ],
+    [
+     28,
+     4,
+     166,
+     174
+    ]
+   ]
+  ],
+  "toys": {
+   "file": "Toy_Props.png",
+   "cell": 64,
+   "anchor": {
+    "x": 32,
+    "y": 64
+   },
+   "yarnFrames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fish": 4,
+   "fishBitten": 5,
+   "boxes": {
+    "yarn": [
+     36,
+     34
+    ],
+    "fish": [
+     48,
+     24
+    ]
+   }
+  },
+  "hang": {
+   "gripX": 144,
+   "gripY": 30
+  },
+  "bunnyHug": [
+   [
+    70,
+    104
+   ],
+   [
+    78,
+    98
+   ],
+   [
+    74,
+    96
+   ],
+   [
+    76,
+    98
+   ],
+   [
+    80,
+    100
+   ],
+   [
+    84,
+    104
    ]
   ]
  },
@@ -1139,6 +1429,320 @@
    ],
    "loop": true,
    "faces": "front"
+  },
+  "highLook": {
+   "row": 16,
+   "frames": [
+    0
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    700
+   ]
+  },
+  "highCrouch": {
+   "row": 16,
+   "frames": [
+    1
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    420
+   ]
+  },
+  "highLaunch": {
+   "row": 16,
+   "frames": [
+    2
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    120
+   ]
+  },
+  "highAir": {
+   "row": 16,
+   "frames": [
+    3
+   ],
+   "loop": true,
+   "faces": "right",
+   "durations": [
+    1000
+   ]
+  },
+  "highLand": {
+   "row": 16,
+   "frames": [
+    4
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    260
+   ]
+  },
+  "highProud": {
+   "row": 16,
+   "frames": [
+    5
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    700
+   ]
+  },
+  "ledgeLoaf": {
+   "row": 17,
+   "frames": [
+    0
+   ],
+   "loop": true,
+   "faces": "right",
+   "durations": [
+    1000
+   ]
+  },
+  "ledgeDangle": {
+   "row": 17,
+   "frames": [
+    1
+   ],
+   "loop": true,
+   "faces": "right",
+   "durations": [
+    1000
+   ]
+  },
+  "ledgeDrape": {
+   "row": 17,
+   "frames": [
+    2,
+    3
+   ],
+   "loop": true,
+   "faces": "right",
+   "durations": [
+    1400,
+    1400
+   ]
+  },
+  "ledgeDonut": {
+   "row": 17,
+   "frames": [
+    4,
+    5
+   ],
+   "loop": true,
+   "faces": "right",
+   "durations": [
+    1600,
+    1600
+   ]
+  },
+  "slipStart": {
+   "row": 18,
+   "frames": [
+    0
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    260
+   ]
+  },
+  "slipScramble": {
+   "row": 18,
+   "frames": [
+    1
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    180
+   ]
+  },
+  "slipHang": {
+   "row": 18,
+   "frames": [
+    2
+   ],
+   "loop": true,
+   "faces": "right",
+   "durations": [
+    700
+   ]
+  },
+  "slipFall": {
+   "row": 18,
+   "frames": [
+    3
+   ],
+   "loop": true,
+   "faces": "right",
+   "durations": [
+    1000
+   ]
+  },
+  "slipLand": {
+   "row": 18,
+   "frames": [
+    4
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    260
+   ]
+  },
+  "slipShame": {
+   "row": 18,
+   "frames": [
+    5
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    1300
+   ]
+  },
+  "sniff": {
+   "row": 19,
+   "frames": [
+    0,
+    1,
+    2,
+    1,
+    2
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    350,
+    450,
+    300,
+    300,
+    400
+   ]
+  },
+  "sniffDone": {
+   "row": 19,
+   "frames": [
+    3
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    700
+   ]
+  },
+  "nibble": {
+   "row": 19,
+   "frames": [
+    1,
+    2
+   ],
+   "loop": true,
+   "faces": "right",
+   "durations": [
+    260,
+    260
+   ]
+  },
+  "rejectTurn": {
+   "row": 19,
+   "frames": [
+    4
+   ],
+   "loop": false,
+   "faces": "left",
+   "durations": [
+    380
+   ]
+  },
+  "rejectWalk": {
+   "row": 19,
+   "frames": [
+    5
+   ],
+   "loop": true,
+   "faces": "left",
+   "durations": [
+    1000
+   ]
+  },
+  "bunnyRoll": {
+   "row": 20,
+   "frames": [
+    0
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    350
+   ]
+  },
+  "bunnyKick": {
+   "row": 20,
+   "frames": [
+    1,
+    2,
+    3
+   ],
+   "loop": true,
+   "faces": "right",
+   "durations": [
+    260,
+    180,
+    180
+   ]
+  },
+  "bunnyRelax": {
+   "row": 20,
+   "frames": [
+    4
+   ],
+   "loop": false,
+   "faces": "right",
+   "durations": [
+    700
+   ]
+  },
+  "bunnyDoze": {
+   "row": 20,
+   "frames": [
+    5
+   ],
+   "loop": true,
+   "faces": "right",
+   "durations": [
+    1000
+   ]
+  },
+  "seek": {
+   "row": 21,
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "loop": false,
+   "faces": "front",
+   "durations": [
+    600,
+    700,
+    380,
+    900,
+    1200,
+    800
+   ]
   }
  },
  "personality": {
@@ -1155,7 +1759,9 @@
    "groom": 9,
    "yawn": 4,
    "scratch": 4,
-   "hunt": 5
+   "hunt": 5,
+   "climb": 6,
+   "hopDown": 5
   },
   "postureBias": {
    "loaf": {
@@ -1306,6 +1912,36 @@
    "hunt": 1.8,
    "nap": 0.6
   },
-  "frameJitter": 0.1
+  "frameJitter": 0.1,
+  "climb": {
+   "maxHeight": 420,
+   "maxReach": 700,
+   "cursorAvoid": 150,
+   "slipCooldownSeconds": 60,
+   "rideMaxStep": 40
+  },
+  "toys": {
+   "yarnWeight": 30,
+   "fishWeight": 8,
+   "fishLifeMinutes": 10,
+   "bittenLifeMinutes": 3,
+   "fishEatChance": 0.2,
+   "bittenEatChance": 0.35
+  },
+  "seek": {
+   "afterMinutes": [
+    20,
+    40
+   ],
+   "cursorRecentSeconds": 20,
+   "waitSeconds": 10
+  },
+  "laser": {
+   "run": 320,
+   "pounce": 80,
+   "stillSit": 2500,
+   "stillLoaf": 8000,
+   "edge": 140
+  }
  }
 }
