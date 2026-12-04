@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Lets the cat page listen to cursor/menu events and call the app",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

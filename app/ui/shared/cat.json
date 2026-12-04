@@ -1,0 +1,1311 @@
+{
+ "version": 2,
+ "sheet": {
+  "file": "Cat_Desktop_Pet_Sprite_Sheet.png",
+  "cell": 192,
+  "columns": 6,
+  "rows": 16,
+  "anchor": {
+   "x": 96,
+   "y": 174
+  },
+  "rowNames": [
+   "idle",
+   "walk",
+   "run",
+   "sit",
+   "sleep",
+   "jump",
+   "play",
+   "stretch",
+   "climbScratch",
+   "headLook",
+   "groom",
+   "knead",
+   "ignore",
+   "startle",
+   "stalkPounce",
+   "yawn"
+  ],
+  "frameBoxes": [
+   [
+    [
+     15,
+     19,
+     176,
+     174
+    ],
+    [
+     15,
+     20,
+     176,
+     174
+    ],
+    [
+     15,
+     20,
+     176,
+     174
+    ],
+    [
+     15,
+     19,
+     177,
+     174
+    ],
+    [
+     15,
+     19,
+     176,
+     174
+    ],
+    [
+     15,
+     19,
+     175,
+     174
+    ]
+   ],
+   [
+    [
+     18,
+     44,
+     178,
+     174
+    ],
+    [
+     18,
+     48,
+     179,
+     174
+    ],
+    [
+     19,
+     53,
+     179,
+     174
+    ],
+    [
+     16,
+     49,
+     178,
+     174
+    ],
+    [
+     15,
+     50,
+     178,
+     174
+    ],
+    [
+     21,
+     46,
+     179,
+     174
+    ]
+   ],
+   [
+    [
+     12,
+     70,
+     179,
+     173
+    ],
+    [
+     12,
+     68,
+     179,
+     168
+    ],
+    [
+     11,
+     66,
+     179,
+     154
+    ],
+    [
+     10,
+     63,
+     178,
+     162
+    ],
+    [
+     15,
+     66,
+     179,
+     173
+    ],
+    [
+     11,
+     70,
+     178,
+     172
+    ]
+   ],
+   [
+    [
+     25,
+     1,
+     162,
+     174
+    ],
+    [
+     23,
+     11,
+     160,
+     174
+    ],
+    [
+     19,
+     22,
+     160,
+     174
+    ],
+    [
+     15,
+     33,
+     159,
+     174
+    ],
+    [
+     15,
+     41,
+     157,
+     174
+    ],
+    [
+     16,
+     50,
+     162,
+     174
+    ]
+   ],
+   [
+    [
+     9,
+     85,
+     182,
+     174
+    ],
+    [
+     10,
+     85,
+     182,
+     174
+    ],
+    [
+     10,
+     85,
+     181,
+     174
+    ],
+    [
+     10,
+     85,
+     181,
+     174
+    ],
+    [
+     9,
+     85,
+     181,
+     174
+    ],
+    [
+     9,
+     85,
+     182,
+     174
+    ]
+   ],
+   [
+    [
+     25,
+     77,
+     180,
+     173
+    ],
+    [
+     21,
+     49,
+     167,
+     168
+    ],
+    [
+     13,
+     26,
+     165,
+     152
+    ],
+    [
+     15,
+     19,
+     171,
+     118
+    ],
+    [
+     15,
+     45,
+     170,
+     158
+    ],
+    [
+     17,
+     74,
+     178,
+     173
+    ]
+   ],
+   [
+    [
+     19,
+     34,
+     165,
+     174
+    ],
+    [
+     21,
+     31,
+     162,
+     174
+    ],
+    [
+     21,
+     30,
+     178,
+     174
+    ],
+    [
+     21,
+     30,
+     172,
+     174
+    ],
+    [
+     21,
+     33,
+     162,
+     174
+    ],
+    [
+     21,
+     32,
+     162,
+     174
+    ]
+   ],
+   [
+    [
+     11,
+     47,
+     174,
+     174
+    ],
+    [
+     10,
+     47,
+     166,
+     174
+    ],
+    [
+     11,
+     52,
+     175,
+     174
+    ],
+    [
+     5,
+     39,
+     175,
+     174
+    ],
+    [
+     9,
+     39,
+     166,
+     174
+    ],
+    [
+     9,
+     49,
+     177,
+     174
+    ]
+   ],
+   [
+    [
+     22,
+     46,
+     166,
+     174
+    ],
+    [
+     28,
+     20,
+     162,
+     174
+    ],
+    [
+     26,
+     4,
+     166,
+     174
+    ],
+    [
+     26,
+     4,
+     166,
+     174
+    ],
+    [
+     26,
+     4,
+     166,
+     174
+    ],
+    [
+     22,
+     50,
+     170,
+     174
+    ]
+   ],
+   [
+    [
+     22,
+     6,
+     158,
+     174
+    ],
+    [
+     22,
+     10,
+     158,
+     174
+    ],
+    [
+     22,
+     8,
+     162,
+     174
+    ],
+    [
+     22,
+     6,
+     158,
+     174
+    ],
+    [
+     22,
+     4,
+     162,
+     174
+    ],
+    [
+     22,
+     2,
+     158,
+     174
+    ]
+   ],
+   [
+    [
+     18,
+     2,
+     172,
+     174
+    ],
+    [
+     18,
+     4,
+     174,
+     174
+    ],
+    [
+     18,
+     4,
+     174,
+     174
+    ],
+    [
+     18,
+     4,
+     172,
+     174
+    ],
+    [
+     18,
+     4,
+     172,
+     174
+    ],
+    [
+     18,
+     4,
+     176,
+     174
+    ]
+   ],
+   [
+    [
+     16,
+     60,
+     178,
+     174
+    ],
+    [
+     16,
+     60,
+     178,
+     174
+    ],
+    [
+     16,
+     60,
+     174,
+     174
+    ],
+    [
+     16,
+     60,
+     174,
+     174
+    ],
+    [
+     16,
+     68,
+     174,
+     174
+    ],
+    [
+     16,
+     78,
+     174,
+     174
+    ]
+   ],
+   [
+    [
+     40,
+     26,
+     162,
+     174
+    ],
+    [
+     40,
+     30,
+     154,
+     174
+    ],
+    [
+     6,
+     30,
+     148,
+     174
+    ],
+    [
+     40,
+     30,
+     180,
+     174
+    ],
+    [
+     40,
+     26,
+     154,
+     174
+    ],
+    [
+     34,
+     26,
+     164,
+     174
+    ]
+   ],
+   [
+    [
+     20,
+     64,
+     168,
+     174
+    ],
+    [
+     22,
+     78,
+     166,
+     174
+    ],
+    [
+     20,
+     28,
+     176,
+     174
+    ],
+    [
+     18,
+     4,
+     174,
+     150
+    ],
+    [
+     18,
+     28,
+     174,
+     174
+    ],
+    [
+     16,
+     60,
+     174,
+     174
+    ]
+   ],
+   [
+    [
+     14,
+     64,
+     168,
+     174
+    ],
+    [
+     12,
+     58,
+     170,
+     174
+    ],
+    [
+     4,
+     78,
+     170,
+     174
+    ],
+    [
+     16,
+     66,
+     170,
+     174
+    ],
+    [
+     4,
+     64,
+     186,
+     152
+    ],
+    [
+     6,
+     76,
+     174,
+     174
+    ]
+   ],
+   [
+    [
+     26,
+     8,
+     166,
+     174
+    ],
+    [
+     26,
+     8,
+     166,
+     174
+    ],
+    [
+     26,
+     8,
+     166,
+     174
+    ],
+    [
+     26,
+     6,
+     166,
+     174
+    ],
+    [
+     26,
+     6,
+     166,
+     174
+    ],
+    [
+     26,
+     8,
+     166,
+     174
+    ]
+   ]
+  ]
+ },
+ "clips": {
+  "idle": {
+   "row": 0,
+   "frames": [
+    0,
+    1
+   ],
+   "durations": [
+    1700,
+    1100
+   ],
+   "loop": true,
+   "faces": "front"
+  },
+  "slowBlink": {
+   "row": 0,
+   "frames": [
+    0,
+    2,
+    3,
+    2,
+    0
+   ],
+   "durations": [
+    120,
+    260,
+    950,
+    320,
+    380
+   ],
+   "loop": false,
+   "faces": "front"
+  },
+  "blep": {
+   "row": 0,
+   "frames": [
+    0,
+    4,
+    5
+   ],
+   "durations": [
+    120,
+    1150,
+    320
+   ],
+   "loop": false,
+   "faces": "front"
+  },
+  "walk": {
+   "row": 1,
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "ms": 125,
+   "loop": true,
+   "faces": "right",
+   "speed": 62
+  },
+  "standLook": {
+   "row": 1,
+   "frames": [
+    0
+   ],
+   "ms": 1000,
+   "loop": true,
+   "faces": "right"
+  },
+  "run": {
+   "row": 2,
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "ms": 62,
+   "loop": true,
+   "faces": "right",
+   "speed": 520
+  },
+  "sitDown": {
+   "row": 3,
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "durations": [
+    150,
+    150,
+    170,
+    190,
+    230,
+    300
+   ],
+   "loop": false,
+   "faces": "front"
+  },
+  "sitUpright": {
+   "row": 3,
+   "frames": [
+    0
+   ],
+   "ms": 1000,
+   "loop": true,
+   "faces": "front"
+  },
+  "sleep": {
+   "row": 4,
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "ms": 430,
+   "loop": true,
+   "faces": "left"
+  },
+  "jump": {
+   "row": 5,
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "durations": [
+    200,
+    90,
+    110,
+    150,
+    110,
+    220
+   ],
+   "loop": false,
+   "faces": "right",
+   "airFrames": [
+    1,
+    4
+   ]
+  },
+  "dangle": {
+   "row": 5,
+   "frames": [
+    3
+   ],
+   "ms": 1000,
+   "loop": true,
+   "faces": "right"
+  },
+  "fall": {
+   "row": 5,
+   "frames": [
+    4
+   ],
+   "ms": 1000,
+   "loop": true,
+   "faces": "right"
+  },
+  "land": {
+   "row": 5,
+   "frames": [
+    5
+   ],
+   "durations": [
+    240
+   ],
+   "loop": false,
+   "faces": "right"
+  },
+  "play": {
+   "row": 6,
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "durations": [
+    220,
+    160,
+    130,
+    190,
+    520,
+    300
+   ],
+   "loop": false,
+   "faces": "right"
+  },
+  "stretch": {
+   "row": 7,
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "durations": [
+    220,
+    260,
+    320,
+    1200,
+    320,
+    260
+   ],
+   "loop": false,
+   "faces": "right"
+  },
+  "squint": {
+   "row": 0,
+   "frames": [
+    2
+   ],
+   "ms": 1000,
+   "loop": true,
+   "faces": "front"
+  },
+  "climbUp": {
+   "row": 8,
+   "frames": [
+    0,
+    1,
+    2
+   ],
+   "durations": [
+    220,
+    200,
+    240
+   ],
+   "loop": false,
+   "faces": "right"
+  },
+  "scratch": {
+   "row": 8,
+   "frames": [
+    3,
+    4
+   ],
+   "ms": 170,
+   "loop": true,
+   "faces": "right"
+  },
+  "climbDown": {
+   "row": 8,
+   "frames": [
+    5
+   ],
+   "durations": [
+    420
+   ],
+   "loop": false,
+   "faces": "right"
+  },
+  "look": {
+   "row": 9,
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "ms": 1000,
+   "loop": true,
+   "faces": "front"
+  },
+  "groomStart": {
+   "row": 10,
+   "frames": [
+    0
+   ],
+   "durations": [
+    380
+   ],
+   "loop": false,
+   "faces": "front"
+  },
+  "groomLoop": {
+   "row": 10,
+   "frames": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "durations": [
+    300,
+    320,
+    320,
+    280
+   ],
+   "loop": true,
+   "faces": "front"
+  },
+  "groomEnd": {
+   "row": 10,
+   "frames": [
+    5
+   ],
+   "durations": [
+    1000
+   ],
+   "loop": false,
+   "faces": "front"
+  },
+  "kneadLoop": {
+   "row": 11,
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "ms": 230,
+   "loop": true,
+   "faces": "right"
+  },
+  "kneadSettle": {
+   "row": 11,
+   "frames": [
+    4,
+    5
+   ],
+   "durations": [
+    500,
+    1100
+   ],
+   "loop": false,
+   "faces": "right"
+  },
+  "ignoreTurn": {
+   "row": 12,
+   "frames": [
+    0
+   ],
+   "durations": [
+    420
+   ],
+   "loop": false,
+   "faces": "front"
+  },
+  "ignoreSwish": {
+   "row": 12,
+   "frames": [
+    1,
+    2,
+    1,
+    3
+   ],
+   "durations": [
+    420,
+    330,
+    420,
+    330
+   ],
+   "loop": true,
+   "faces": "front"
+  },
+  "sideEye": {
+   "row": 12,
+   "frames": [
+    4
+   ],
+   "durations": [
+    1300
+   ],
+   "loop": false,
+   "faces": "front"
+  },
+  "ignoreBack": {
+   "row": 12,
+   "frames": [
+    5
+   ],
+   "durations": [
+    420
+   ],
+   "loop": false,
+   "faces": "front"
+  },
+  "startle": {
+   "row": 13,
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "durations": [
+    110,
+    130,
+    240,
+    300,
+    700,
+    700
+   ],
+   "loop": false,
+   "faces": "right"
+  },
+  "stalkCrouch": {
+   "row": 14,
+   "frames": [
+    0
+   ],
+   "durations": [
+    650
+   ],
+   "loop": false,
+   "faces": "right"
+  },
+  "stalkWiggle": {
+   "row": 14,
+   "frames": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "ms": 140,
+   "loop": true,
+   "faces": "right"
+  },
+  "pounce": {
+   "row": 14,
+   "frames": [
+    4
+   ],
+   "durations": [
+    280
+   ],
+   "loop": false,
+   "faces": "right"
+  },
+  "pounceLand": {
+   "row": 14,
+   "frames": [
+    5
+   ],
+   "durations": [
+    1100
+   ],
+   "loop": false,
+   "faces": "right"
+  },
+  "yawn": {
+   "row": 15,
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "durations": [
+    260,
+    320,
+    360,
+    850,
+    380,
+    600
+   ],
+   "loop": false,
+   "faces": "front"
+  },
+  "purr": {
+   "row": 0,
+   "frames": [
+    3,
+    3,
+    2
+   ],
+   "durations": [
+    2200,
+    900,
+    300
+   ],
+   "loop": true,
+   "faces": "front"
+  }
+ },
+ "personality": {
+  "name": "sleepy, mildly unimpressed",
+  "autoActions": {
+   "loaf": 26,
+   "nap": 12,
+   "wander": 18,
+   "sitStare": 8,
+   "stretch": 4,
+   "play": 5,
+   "zoomies": 4,
+   "hop": 3,
+   "groom": 9,
+   "yawn": 4,
+   "scratch": 4,
+   "hunt": 5
+  },
+  "postureBias": {
+   "loaf": {
+    "nap": 1.6,
+    "loaf": 0.6
+   },
+   "sleep": {
+    "stretch": 3
+   },
+   "sit": {
+    "loaf": 1.4
+   }
+  },
+  "nightHours": [
+   22,
+   6
+  ],
+  "nightBias": {
+   "nap": 2.0,
+   "zoomies": 0.5,
+   "wander": 0.7
+  },
+  "repeatPenalty": 0.4,
+  "loafSeconds": [
+   8,
+   22
+  ],
+  "napSeconds": [
+   25,
+   70
+  ],
+  "sitStareSeconds": [
+   3,
+   7
+  ],
+  "blinkEverySeconds": [
+   3,
+   8
+  ],
+  "blepChance": 0.14,
+  "drowsyBlinksBeforeNap": [
+   1,
+   2
+  ],
+  "zoomiesLegs": [
+   2,
+   4
+  ],
+  "wanderDistance": [
+   90,
+   420
+  ],
+  "hopDistance": [
+   0,
+   70
+  ],
+  "pokeReactions": {
+   "slowBlink": 28,
+   "blep": 14,
+   "swat": 16,
+   "hop": 8,
+   "walkAway": 10,
+   "yawn": 8,
+   "ignore": 6
+  },
+  "sleepyPokeBackToSleepChance": 0.5,
+  "chase": {
+   "nearDistance": 34,
+   "runDistance": 260,
+   "swatChance": 0.35,
+   "boredAfterSeconds": 8,
+   "napAfterSeconds": 30,
+   "wakeMoveDistance": 120
+  },
+  "gravity": 2600,
+  "tapIgnoreChance": 0.3,
+  "mood": {
+   "startEnergy": 0.65,
+   "sleepRecoverPerMin": 0.6,
+   "walkDrainPerMin": 0.18,
+   "runDrainPerMin": 1.2,
+   "idleDrainPerMin": 0.04,
+   "playBuildPerMin": 0.35,
+   "annoyPerPoke": 0.22,
+   "annoyDecayPerMin": 0.5,
+   "annoyedAt": 0.55
+  },
+  "wake": {
+   "zoomies": 0.25,
+   "groom": 0.3,
+   "yawn": 0.25
+  },
+  "attention": {
+   "noticeChance": 0.18,
+   "range": 650,
+   "reactMs": [
+    300,
+    900
+   ],
+   "loseInterestMs": [
+    1600,
+    3200
+   ],
+   "glanceEverySeconds": [
+    7,
+    16
+   ],
+   "stareContestMs": [
+    4000,
+    6000
+   ]
+  },
+  "startle": {
+   "speed": 2600,
+   "radius": 120,
+   "chance": 0.6,
+   "cooldownSeconds": 25
+  },
+  "pet": {
+   "holdMs": 900,
+   "maxSpeed": 900,
+   "heartEveryMs": 650
+  },
+  "kneadBeforeNapChance": 0.6,
+  "yawnBeforeNapChance": 0.5,
+  "groomAfterChance": 0.5,
+  "scratchCycles": [
+   3,
+   6
+  ],
+  "huntWiggles": [
+   2,
+   4
+  ],
+  "duskDawnHours": [
+   [
+    5,
+    7
+   ],
+   [
+    18,
+    20
+   ]
+  ],
+  "duskDawnBias": {
+   "zoomies": 1.8,
+   "play": 1.6,
+   "hunt": 1.8,
+   "nap": 0.6
+  },
+  "frameJitter": 0.1
+ }
+}
